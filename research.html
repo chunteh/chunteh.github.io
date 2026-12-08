@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Chun-Teh Chen</title>
+<meta name="description" content="Chun-Teh Chen, Assistant Research Engineer in Materials Science and Engineering at UC Berkeley. Computational mechanics and scientific machine learning.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(x){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>
+function fitEq(){document.querySelectorAll(".eq .katex-display>.katex").forEach(function(k){k.style.fontSize="";var w=k.clientWidth,s=k.scrollWidth;if(w&&s>w+1)k.style.fontSize=parseFloat(getComputedStyle(k).fontSize)*Math.max(.7,(w-2)/s)+"px"})}
+document.addEventListener("DOMContentLoaded",function(){renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});fitEq();if(document.fonts)document.fonts.ready.then(fitEq)});
+window.addEventListener("resize",fitEq);
+</script>
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><b>Chun-Teh</b> Chen</a>
+<button id="menu" aria-label="Toggle navigation">&#9776;</button>
+<nav id="nav"><a href="index.html">about</a><a href="publications.html">publications</a><a href="research.html" class="active">research</a><a href="teaching.html">teaching</a><a href="code.html">code</a><button id="theme" aria-label="Toggle light or dark theme" title="Toggle light/dark">&#9680;</button></nav>
+</div></header>
+<main><div class="wrap">
+<h1 class="page">Research</h1>
+<p class="lead">Multiscale modeling and machine learning for the design of materials and structures.</p>
+<p>My research addresses two questions: Given a material structure, how will it behave? Given a desired behavior, what material structure should be designed? The first is a forward-modeling problem, whereas the second is an inverse-design problem. I investigate both across length scales, from electrons and atoms to composites and structures. Machine learning connects these scales in my work, both as a faster way to evaluate designs and as a new way to solve problems that are difficult to pose with conventional methods.</p>
+<p>Let $x$ denote a material or structure (its atoms, microstructure, or property field), and let $y$ denote its response. A physical model $\mathcal{F}$ answers the first question. Running the model in reverse takes two forms: identifying an unknown material from an observed response $y^{\text{obs}}$, or finding the design that optimizes the performance objective $J$.</p>
+<div class="eq">$$
+\begin{aligned}
+\text{forward modeling:} \quad &amp; y = \mathcal{F}(x) \\
+\text{inverse characterization:} \quad &amp; \text{find } x \text{ such that } \mathcal{F}(x) = y^{\text{obs}} \\
+\text{inverse design:} \quad &amp; x^{*} = \arg\max_{x \in \mathcal{X}} \; J\big(\mathcal{F}(x)\big)
+\end{aligned}
+$$</div>
+<p>The forward problem typically has a unique solution, even when obtaining it requires a large-scale simulation. Recovering or designing a structure involves solving an inverse problem, which is usually harder: different structures can produce nearly identical responses, measurements may be noisy or incomplete, and the number of candidate designs grows exponentially. For a composite model with two base materials, no more than 300 elements are needed for the number of possible designs, $2^{300} \approx 10^{90}$, to exceed the number of atoms in the observable universe, approximately $10^{80}$. Consequently, simulating every candidate is feasible only for small design spaces.</p>
+<h2>Physics-Informed Learning for Inverse Problems</h2>
+<p>Diseased tissue is often stiffer than healthy tissue, making maps of elasticity within the body valuable for diagnosis. However, only deformation can be measured directly. ElastNet is a deep-learning elastography method that estimates the hidden elasticity of a body from measured strains. The network is supervised by the theory of elasticity, so it needs no labeled training data. In simulated test cases with complete strain data, the reconstructed elasticity fields had mean relative errors of approximately 3%. When 6.25% of the data were removed, the error increased to approximately 7%, primarily within the missing region, where the network continued to predict plausible values. The method is also robust to noisy measurements. We later extended the approach to compressible materials and to forward, inverse, and mixed problems in elasticity. The method is the subject of a US patent application.</p>
+<p class="keys"><b>Papers:</b> <a href="https://doi.org/10.1073/pnas.2102721118" target="_blank" rel="noopener">PNAS 2021</a>, <a href="https://doi.org/10.1002/advs.202300439" target="_blank" rel="noopener">Advanced Science 2023</a>, <a href="https://patents.google.com/patent/US20240005151A1/en" target="_blank" rel="noopener">US patent application 2024</a></p>
+<p><b>How it works.</b> For a linear elastic body with displacement $\mathbf{u}$, the strain, stress, and equilibrium equations are</p>
+<div class="eq row"><div>$$
+\boldsymbol{\varepsilon} = \tfrac{1}{2}\big(\nabla \mathbf{u} + \nabla \mathbf{u}^{\mathsf{T}}\big),
+$$</div><div>$$
+\boldsymbol{\sigma} = \mathbb{C} : \boldsymbol{\varepsilon},
+$$</div><div>$$
+\nabla \cdot \boldsymbol{\sigma} = \mathbf{0}
+$$</div></div>
+<p>The forward problem uses the elasticity $\mathbb{C}$ and the boundary conditions to solve for $\mathbf{u}$. Elastography, by contrast, is an inverse characterization problem: the strain $\boldsymbol{\varepsilon}^{\text{obs}}$ is measured, while the elasticity is unknown. In ElastNet, a neural network $f_{\theta}$ maps the position $\mathbf{p}$ of each material point to its Young's modulus, $E = f_{\theta}(\mathbf{p})$. The predicted modulus and measured strain are used to calculate the stress, which in turn determines the unbalanced force $e_{ij}$ around each grid point $(i, j)$. This force would be zero if the system were in equilibrium. Training minimizes these residual forces together with a physical constraint:</p>
+<div class="eq">$$
+\begin{aligned}
+\mathcal{L}(\theta) = {} &amp; \underbrace{\frac{1}{m^{2}} \sum_{i,j} \frac{|e_{ij}|}{\hat{E}_{ij}}}_{\text{equilibrium residual}} \\
+&amp; + \underbrace{\mathcal{L}_{\text{constraint}}}_{\text{boundary force or mean modulus}}
+\end{aligned}
+$$</div>
+<p>Here, the residual is evaluated on an $m \times m$ grid, and $\hat{E}_{ij}$ is the sum of the predicted moduli over the $3 \times 3$ block of points surrounding $(i, j)$. Dividing by this quantity places stiff and soft regions on a comparable footing, because the residual force scales with stiffness. The constraint term is essential: strains alone determine the modulus only up to a constant factor. Therefore, a known quantity, such as the total force applied at the boundary, is required to establish the scale. The original model (PNAS 2021) treats the body as an incompressible thin plate in plane stress.</p>
+<h2>Inverse Design, from Atoms to Metamaterials</h2>
+<p>I develop methods for exploring design spaces that are too vast to enumerate, spanning scales from individual atoms to architected materials.</p>
+<p><b>Generative inverse design.</b> Generative inverse design networks combine a predictor, trained to estimate performance, with a designer that uses backpropagation through the predictor to improve the design itself. New designs are evaluated and added to the training data, an active-learning loop that makes the predictor most accurate where the best designs are. This approach is broadly applicable and does not depend on the physics of any particular problem. Paper: <a href="https://doi.org/10.1002/advs.201902607" target="_blank" rel="noopener">Advanced Science 2020</a></p>
+<div class="eq row"><div>$$
+\phi^{*} = \arg\min_{\phi} \sum_{i} \big\| f_{\phi}(x_{i}) - \mathcal{F}(x_{i}) \big\|^{2},
+$$</div><div>$$
+x \;\leftarrow\; x + \eta \, \nabla_{x} f_{\phi^{*}}(x)
+$$</div></div>
+<p>The first expression trains the predictor $f_{\phi}$ using simulated data. The second represents the designer's update with step size $\eta$: backpropagation computes the gradient $\nabla_{x} f_{\phi}$ for all design variables simultaneously, at a computational cost comparable to that of a single prediction.</p>
+<p><b>Atom-by-atom design.</b> Nano-topology optimization (Nano-TO) searches for the distribution of atoms that gives a desired property, treating each atom as a design variable. In the initial study, optimization of nanoscale surface effects yielded lightweight nanostructures with bulk moduli exceeding the Hashin-Shtrikman upper bound predicted by continuum theory. Our recent work extends the method to designs comprising more than 650,000 atoms and incorporates conditional diffusion models trained on optimized structures to generate diverse, high-performance candidates. Papers: <a href="https://doi.org/10.1038/s41467-020-17570-1" target="_blank" rel="noopener">Nature Communications 2020</a>, <a href="https://doi.org/10.1039/D6MH00986G" target="_blank" rel="noopener">Materials Horizons 2026</a></p>
+<div class="eq row"><div>$$
+\max_{\boldsymbol{\rho}} \; k(\boldsymbol{\rho})
+\quad \text{subject to} \quad \sum_{i} \rho_{i} = N,
+$$</div><div>$$
+k = \frac{\partial^{2} U}{\partial \delta^{2}} \approx \frac{U(+\delta) - 2\,U(0) + U(-\delta)}{\delta^{2}}
+$$</div></div>
+<p>Here, $\rho_{i} \in \{0, 1\}$ indicates whether lattice site $i$ contains an atom, $N$ is the permitted number of atoms, $U$ is the total energy from an atomistic simulation, and $k$ is the stiffness under an applied deformation $\delta$. The diffusion model samples new structures, $\boldsymbol{\rho} \sim p_{\theta}(\boldsymbol{\rho} \mid c)$, for target values $c$ of stiffness and mass ratio.</p>
+<p><b>Mechanical metamaterials.</b> In a recent preprint—a theoretical study that has not yet undergone peer review—I demonstrate that a hinged honeycomb constructed from a single solid can exhibit zero bulk modulus, so it changes size without changing shape, while retaining more than four-fifths of the shear modulus of its constituent material. I have also authored a <i>News &amp; Views</i> commentary on how deep generative models can improve the stability of metasurface inverse design by learning intermediate physical states. Papers: <a href="https://arxiv.org/abs/2610.11280" target="_blank" rel="noopener">arXiv 2026</a>, <a href="https://doi.org/10.1038/s42256-025-01167-8" target="_blank" rel="noopener">Nature Machine Intelligence 2026</a></p>
+<div class="eq">$$
+\kappa^{*} \to 0
+\qquad \text{while} \qquad
+\frac{\mu^{*}}{\mu} &gt; 0.8528 &gt; \frac{4}{5}
+$$</div>
+<p>In two dimensions, an isotropic material is characterized by a bulk modulus $\kappa$, a shear modulus $\mu$, and a Poisson's ratio $\nu = (\kappa - \mu)/(\kappa + \mu)$. A Poisson's ratio close to $-1$ indicates only that $\kappa$ is small relative to $\mu$; it does not imply that the material remains stiff in shear. The result above pertains to the effective moduli $\kappa^{*}$ and $\mu^{*}$ of a honeycomb constructed from an incompressible solid with shear modulus $\mu$.</p>
+<h2>Data-Driven Composite Design</h2>
+<p>Through the arrangement of stiff and soft phases, natural materials such as nacre and bone achieve combinations of strength and toughness that their brittle constituents cannot attain. We trained machine learning models on simulation data to predict the strength and toughness of composite microstructures at a fraction of the computational cost of running the simulations. We then used these models to generate designs that outperformed those in the training set. We extended this approach to hierarchical designs, fabricated the predicted microstructures using additive manufacturing, and experimentally validated their performance. The resulting paper was selected as a Materials Horizons Outstanding Paper (2018). A subsequent study demonstrated that high-performing graphene nanocomposites can be generated using the same data-driven approach. Our prospective article on machine learning for composite materials received the MRS Communications Lecture Award.</p>
+<p class="keys"><b>Papers:</b> <a href="https://doi.org/10.1016/j.eml.2017.10.001" target="_blank" rel="noopener">Extreme Mechanics Letters 2018</a>, <a href="https://doi.org/10.1039/C8MH00653A" target="_blank" rel="noopener">Materials Horizons 2018</a>, <a href="https://doi.org/10.1002/adts.201900056" target="_blank" rel="noopener">Advanced Theory and Simulations 2019</a>, <a href="https://doi.org/10.1557/mrc.2019.32" target="_blank" rel="noopener">MRS Communications 2019</a></p>
+<div class="eq row"><div>$$
+x \in \{0, 1\}^{n},
+$$</div><div>$$
+\big(\text{strength},\ \text{toughness}\big) = \mathcal{F}(x) \;\approx\; f_{\phi}(x)
+$$</div></div>
+<p>A composite defined on a grid of $n$ cells, each of which is either stiff or soft, can be represented as a binary vector $x$. The simulation $\mathcal{F}$ is accurate but computationally slow; the trained model $f_{\phi}$ serves as a surrogate, enabling the evaluation of a substantially larger number of designs.</p>
+<h2>Molecular Modeling of Bioinspired and Biological Materials</h2>
+<p><b>Eumelanin and polydopamine.</b> Eumelanin is a naturally occurring pigment found in most organisms, and polydopamine is a mussel-inspired material used in multifunctional coatings. Both materials are disordered and insoluble, which has long obscured their molecular structures. My doctoral research combined molecular dynamics simulations and quantum chemical calculations to investigate these materials:</p>
+<ul class="plain"><li>Small building blocks self-assemble into stacked aggregates, accounting for the primary physical properties of eumelanin (<a href="https://doi.org/10.1021/nn305305d" target="_blank" rel="noopener">ACS Nano 2013</a>).</li><li>Excitonic interactions among molecules arranged with both geometric order and disorder explain eumelanin's broadband optical absorption (<a href="https://doi.org/10.1038/ncomms4859" target="_blank" rel="noopener">Nature Communications 2014</a>, featured by <a href="https://news.mit.edu/2014/why-eumelanin-such-good-absorber-light-0522" target="_blank" rel="noopener">MIT News</a>).</li><li>Ab initio calculations have examined candidate molecular structures and their changes across oxidation states (<a href="https://doi.org/10.1039/C6SC04692D" target="_blank" rel="noopener">Chemical Science 2017</a>, <a href="https://doi.org/10.1039/C8CP05037F" target="_blank" rel="noopener">PCCP 2018</a>).</li><li>Simulations of covalent cross-linking, compared with thin-film nanoindentation, demonstrated how cross-linking can tune the structure and mechanical properties of polydopamine (<a href="https://doi.org/10.1039/C3SM51810H" target="_blank" rel="noopener">Soft Matter 2014</a>). An overview of the field also proposes a unified strategy for tailoring these materials (<a href="https://doi.org/10.1021/ar500273y" target="_blank" rel="noopener">Accounts of Chemical Research 2014</a>).</li></ul>
+<div class="eq row"><div>$$
+m_{i}\, \ddot{\mathbf{r}}_{i} = -\nabla_{\mathbf{r}_{i}} U(\mathbf{r}_{1}, \dots, \mathbf{r}_{N}),
+$$</div><div>$$
+H = \sum_{k} \epsilon_{k}\, |k\rangle\langle k| + \sum_{k \neq l} J_{kl}\, |k\rangle\langle l|
+$$</div></div>
+<p>Molecular dynamics (first equation) tracks each atom $i$, with mass $m_{i}$ and position $\mathbf{r}_{i}$, under a potential energy $U$, revealing how the molecules assemble. An exciton Hamiltonian (second equation) then describes the optical absorption of an aggregate, where $\epsilon_{k}$ denotes the excitation energy of molecule $k$, and $J_{kl}$ represents the coupling between molecules $k$ and $l$. Because these couplings depend on the molecular arrangement, a mixture of ordered and disordered structures distributes absorption across a broad range of energies.</p>
+<p><b>Bioinspired nanocomposites.</b> Nacre derives its toughness from a brick-and-mortar structure in which stiff platelets are bonded by a thin layer of soft organic material. Graphene oxide-polydopamine nanocomposites follow the same principle, and molecular dynamics simulations demonstrate how polydopamine and water content influence their mechanical properties (<a href="https://doi.org/10.1088/2399-1984/aa6aed" target="_blank" rel="noopener">Nano Futures 2017</a>).</p>
+<p><b>Collaborations with experimental groups.</b> I enjoy using simulation to explain experimental observations:</p>
+<ul class="plain"><li>Molecular dynamics simulations revealed the mechanism by which ultrathin graphene folds into three-dimensional shapes (Gracias group, Johns Hopkins; <a href="https://doi.org/10.1126/sciadv.1701084" target="_blank" rel="noopener">Science Advances 2017</a>).</li><li>Density functional theory calculations explained the absorption spectra of the pigment in cephalopod chromatophores (Deravi group, Northeastern; <a href="https://doi.org/10.1038/s41467-019-08891-x" target="_blank" rel="noopener">Nature Communications 2019</a>).</li><li>Coarse-grained models helped explain the mechanical properties of trained silk materials and hydrogel fibers (Ling group, ShanghaiTech; <a href="https://doi.org/10.1002/smll.202102660" target="_blank" rel="noopener">Small 2021</a>, <a href="https://doi.org/10.1039/D2MH00296E" target="_blank" rel="noopener">Materials Horizons 2022</a>).</li><li>Molecular simulations helped explain the mechanical flexibility of elastic and bendable organic crystals (<a href="https://doi.org/10.1039/C3CP55117B" target="_blank" rel="noopener">PCCP 2014</a>, <a href="https://doi.org/10.1021/acs.chemmater.8b04800" target="_blank" rel="noopener">Chemistry of Materials 2019</a>).</li></ul>
+<h2>Where It Started</h2>
+<p>My research began in structural engineering at National Taiwan University, where I investigated the vibrations of a symmetric two-member truss. Although the system is governed by a simple equation, it exhibits chaotic behavior when geometric nonlinearity is incorporated. I was fascinated by how a deterministic system can generate complexity from simplicity. This work, together with a study of the postbuckling behavior of steel frames, is why my research still reaches from the atomic scale up to engineering structures (<a href="https://doi.org/10.1016/j.engstruct.2011.02.005" target="_blank" rel="noopener">Engineering Structures 2011</a>, <a href="https://doi.org/10.1080/19373260.2012.663464" target="_blank" rel="noopener">IES Journal Part A 2012</a>).</p>
+<h2>Acknowledgments</h2>
+<p>I am grateful to my advisors and collaborators, and to the sponsors of this work, including a fellowship from the Government of Taiwan, the Office of Naval Research, the MURI program, and UC Berkeley.</p>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Chun-Teh Chen. Last updated December 2026.</div></footer>
+<script>
+document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(x){}};
+document.getElementById('menu').onclick=function(){document.getElementById('nav').classList.toggle('open')};
+</script>
+</body></html>

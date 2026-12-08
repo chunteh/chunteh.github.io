@@ -1,0 +1,271 @@
+# One block per publication, newest first. Copy a block to add a paper.
+# Fields: title, authors, venue, details, year, badge (short journal label),
+#   doi, pdf (file name in assets/pdf), arxiv (number), code (web address),
+#   note (award or article type), link (Label | web address; may be repeated),
+#   selected (yes = also show on the home page),
+#   summary (one sentence shown under the paper on the home page).
+# Leave out any field that does not apply.
+
+- title: A hinged honeycomb with zero bulk modulus retaining more than four-fifths of its constituent's shear modulus
+  authors: C-T Chen
+  venue: arXiv preprint
+  details: arXiv:2610.11280
+  year: 2026
+  badge: arXiv
+  arxiv: 2610.11280
+
+- title: Scaling atom-by-atom inverse design using nano-topology optimization and diffusion models
+  summary: Scales atom-by-atom design to more than 650,000 atoms and adds diffusion models that generate new high-performance nanostructures.
+  authors: C-T Chen, D Lau
+  venue: Materials Horizons
+  details: 13 (20), 10124-10139
+  year: 2026
+  badge: Mater. Horiz.
+  doi: 10.1039/D6MH00986G
+  arxiv: 2604.03276
+  code: https://github.com/chunteh/Diffusion-Nano-TO
+  selected: yes
+  link: Data | https://osf.io/6fnjg/
+
+- title: Learning intermediate physical states for inverse metasurface design
+  authors: C-T Chen
+  venue: Nature Machine Intelligence
+  details: 8 (1), 2-3
+  year: 2026
+  badge: Nat. Mach. Intell.
+  doi: 10.1038/s42256-025-01167-8
+  note: News & Views
+
+- title: Deep learning techniques for elasticity imaging
+  authors: GX Gu, C-T Chen
+  venue: US Patent Application Publication
+  details: US 2024/0005151 A1
+  year: 2024
+  badge: Patent
+  link: Google Patents | https://patents.google.com/patent/US20240005151A1/en
+
+- title: Physics-informed deep-learning for elasticity: forward, inverse, and mixed problems
+  summary: Extends physics-informed deep learning from elastography to forward, inverse, and mixed problems in elasticity.
+  authors: C-T Chen, GX Gu
+  venue: Advanced Science
+  details: 10 (18), 2300439
+  year: 2023
+  badge: Adv. Sci.
+  doi: 10.1002/advs.202300439
+  pdf: 2023_as.pdf
+  selected: yes
+  code: https://osf.io/bqu4h/
+
+- title: Mechanically and electrically biocompatible hydrogel ionotronic fibers for fabricating structurally stable implants and enabling noncontact physioelectrical modulation
+  authors: Z Chen, T Zhang, C-T Chen, S Yang, Z Lv, L Cao, J Ren, Z Shao, L-B Jiang, S Ling
+  venue: Materials Horizons
+  details: 9 (6), 1735-1749
+  year: 2022
+  badge: Mater. Horiz.
+  doi: 10.1039/D2MH00296E
+
+- title: Learning hidden elasticity with deep neural networks
+  summary: Introduces ElastNet, which recovers the elasticity of a body from measured strains without labeled training data.
+  authors: C-T Chen, GX Gu
+  venue: Proceedings of the National Academy of Sciences
+  details: 118 (31), e2102721118
+  year: 2021
+  badge: PNAS
+  doi: 10.1073/pnas.2102721118
+  pdf: 2021_pnas.pdf
+  selected: yes
+
+- title: Mechanical training-driven structural remodeling: a rational route for outstanding highly hydrated silk materials
+  authors: T Shu, Z Lv, C-T Chen, GX Gu, J Ren, L Cao, Y Pei, S Ling, DL Kaplan
+  venue: Small
+  details: 17 (33), 2102660
+  year: 2021
+  badge: Small
+  doi: 10.1002/smll.202102660
+
+- title: Nano-topology optimization for materials design with atom-by-atom control
+  summary: Introduces Nano-TO, a method that designs nanostructured materials by optimizing the placement of individual atoms.
+  authors: C-T Chen, DC Chrzan, GX Gu
+  venue: Nature Communications
+  details: 11 (1), 3745
+  year: 2020
+  badge: Nat. Commun.
+  doi: 10.1038/s41467-020-17570-1
+  pdf: 2020_nc.pdf
+  link: Blog | https://devicematerialscommunity.nature.com/posts/nano-topology-optimization-nano-to
+  selected: yes
+
+- title: Generative deep neural networks for inverse materials design using backpropagation and active learning
+  summary: Introduces generative inverse design networks, a general approach that pairs a predictor with a designer trained by backpropagation and active learning.
+  authors: C-T Chen, GX Gu
+  venue: Advanced Science
+  details: 7 (5), 1902607
+  year: 2020
+  badge: Adv. Sci.
+  doi: 10.1002/advs.201902607
+  pdf: 2020_as.pdf
+  selected: yes
+
+- title: Effect of constituent materials on composite performance: exploring design strategies via machine learning
+  authors: C-T Chen, GX Gu
+  venue: Advanced Theory and Simulations
+  details: 2 (6), 1900056
+  year: 2019
+  badge: Adv. Theory Simul.
+  doi: 10.1002/adts.201900056
+  note: Front cover
+  link: Cover | https://onlinelibrary.wiley.com/doi/abs/10.1002/adts.201970018
+
+- title: Machine learning for composite materials
+  authors: C-T Chen, GX Gu
+  venue: MRS Communications
+  details: 9 (2), 556-566
+  year: 2019
+  badge: MRS Commun.
+  doi: 10.1557/mrc.2019.32
+  note: MRS Communications Lecture Award (2020)
+
+- title: Dynamic pigmentary and structural coloration within cephalopod chromatophore organs
+  authors: TL Williams, SL Senft, J Yeo, FJ Martín-Martínez, AM Kuzirian, CA Martin, CW DiBona, C-T Chen, SR Dinneen, HT Nguyen, CM Gomes, JJC Rosenthal, MD MacManes, F Chu, MJ Buehler, RT Hanlon, LF Deravi
+  venue: Nature Communications
+  details: 10 (1), 1004
+  year: 2019
+  badge: Nat. Commun.
+  doi: 10.1038/s41467-019-08891-x
+  pdf: 2019_ncomms.pdf
+
+- title: Remarkably distinct mechanical flexibility in three structurally similar semiconducting organic crystals studied by nanoindentation and molecular dynamics
+  authors: R Devarapalli, SB Kadambi, C-T Chen, GR Krishna, B Kammari, MJ Buehler, U Ramamurty, CM Reddy
+  venue: Chemistry of Materials
+  details: 31 (4), 1391-1402
+  year: 2019
+  badge: Chem. Mater.
+  doi: 10.1021/acs.chemmater.8b04800
+
+- title: Polydopamine and eumelanin models in various oxidation states
+  authors: C-T Chen, MJ Buehler
+  venue: Physical Chemistry Chemical Physics
+  details: 20 (44), 28135-28143
+  year: 2018
+  badge: PCCP
+  doi: 10.1039/C8CP05037F
+  pdf: 2018_pccp.pdf
+
+- title: Bioinspired hierarchical composite design using machine learning: simulation, additive manufacturing, and experiment
+  authors: GX Gu, C-T Chen, DJ Richmond, MJ Buehler
+  venue: Materials Horizons
+  details: 5 (5), 939-945
+  year: 2018
+  badge: Mater. Horiz.
+  doi: 10.1039/C8MH00653A
+  pdf: 2018_materialshorizons.pdf
+  note: Selected as a Materials Horizons Outstanding Paper (2018)
+
+- title: De novo composite design based on machine learning algorithm
+  authors: GX Gu, C-T Chen, MJ Buehler
+  venue: Extreme Mechanics Letters
+  details: 18, 19-28
+  year: 2018
+  badge: EML
+  doi: 10.1016/j.eml.2017.10.001
+
+- title: Ultrathin thermoresponsive self-folding 3D graphene
+  authors: W Xu, Z Qin, C-T Chen, HR Kwag, Q Ma, A Sarkar, MJ Buehler, DH Gracias
+  venue: Science Advances
+  details: 3 (10), e1701084
+  year: 2017
+  badge: Sci. Adv.
+  doi: 10.1126/sciadv.1701084
+  pdf: 2017_sciadv.pdf
+
+- title: Nacre-inspired design of graphene oxide–polydopamine nanocomposites for enhanced mechanical properties and multi-functionalities
+  authors: C-T Chen, FJ Martin-Martinez, S Ling, Z Qin, MJ Buehler
+  venue: Nano Futures
+  details: 1 (1), 011003
+  year: 2017
+  badge: Nano Futures
+  doi: 10.1088/2399-1984/aa6aed
+
+- title: Polydopamine and eumelanin molecular structures investigated with ab initio calculations
+  authors: C-T Chen, FJ Martin-Martinez, GS Jung, MJ Buehler
+  venue: Chemical Science
+  details: 8 (2), 1631-1641
+  year: 2017
+  badge: Chem. Sci.
+  doi: 10.1039/C6SC04692D
+  pdf: 2017_cs.pdf
+
+- title: Eumelanin and polydopamine: self-assembly, structure, and properties
+  authors: C-T Chen
+  venue: Ph.D. Dissertation, Massachusetts Institute of Technology
+  year: 2016
+  badge: Thesis
+  link: MIT DSpace | https://dspace.mit.edu/handle/1721.1/107062
+
+- title: Polydopamine and eumelanin: from structure-property relationships to a unified tailoring strategy
+  authors: M d'Ischia, A Napolitano, V Ball, C-T Chen, MJ Buehler
+  venue: Accounts of Chemical Research
+  details: 47 (12), 3541-3550
+  year: 2014
+  badge: Acc. Chem. Res.
+  doi: 10.1021/ar500273y
+
+- title: Excitonic effects from geometric order and disorder explain broadband optical absorption in eumelanin
+  summary: Explains why eumelanin absorbs light across a broad spectrum, through excitonic interactions among ordered and disordered molecules.
+  authors: C-T Chen, C Chuang, J Cao, V Ball, D Ruch, MJ Buehler
+  venue: Nature Communications
+  details: 5 (1), 3859
+  year: 2014
+  badge: Nat. Commun.
+  doi: 10.1038/ncomms4859
+  note: Featured on MIT News
+  link: MIT News | https://news.mit.edu/2014/why-eumelanin-such-good-absorber-light-0522
+  selected: yes
+
+- title: Molecular mechanics of elastic and bendable caffeine co-crystals
+  authors: C-T Chen, S Ghosh, CM Reddy, MJ Buehler
+  venue: Physical Chemistry Chemical Physics
+  details: 16 (26), 13165-13171
+  year: 2014
+  badge: PCCP
+  doi: 10.1039/C3CP55117B
+  pdf: 2014_pccp.pdf
+
+- title: Tuning heterogeneous poly(dopamine) structures and mechanics: in silico covalent cross-linking and thin film nanoindentation
+  authors: S Lin, C-T Chen, I Bdikin, V Ball, J Grácio, MJ Buehler
+  venue: Soft Matter
+  details: 10 (3), 457-464
+  year: 2014
+  badge: Soft Matter
+  doi: 10.1039/C3SM51810H
+  pdf: 2014_softmatter.pdf
+
+- title: Self-assembly of tetramers of 5,6-dihydroxyindole explains the primary physical properties of eumelanin: experiment, simulation, and design
+  authors: C-T Chen, V Ball, JJ de Almeida Gracio, MK Singh, V Toniazzo, D Ruch, MJ Buehler
+  venue: ACS Nano
+  details: 7 (2), 1524-1532
+  year: 2013
+  badge: ACS Nano
+  doi: 10.1021/nn305305d
+
+- title: On applicability of Hilbert–Huang transform for vibration analysis of a two-member truss
+  authors: Y-B Yang, C-T Chen, K-C Chang
+  venue: The IES Journal Part A: Civil & Structural Engineering
+  details: 5 (2), 67-78
+  year: 2012
+  badge: IES J. A
+  doi: 10.1080/19373260.2012.663464
+
+- title: Consistent virtual work approach for the nonlinear and postbuckling analysis of steel frames under thermal and mechanical loadings
+  authors: Y-B Yang, C-T Chen, T-J Lin, C-R Hung
+  venue: Engineering Structures
+  details: 33 (6), 1870-1882
+  year: 2011
+  badge: Eng. Struct.
+  doi: 10.1016/j.engstruct.2011.02.005
+
+- title: Application of HHT techniques to nonlinear dynamic analysis of trusses
+  authors: C-T Chen
+  venue: Master's Thesis, National Taiwan University
+  year: 2009
+  badge: Thesis

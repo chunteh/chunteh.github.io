@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code | Chun-Teh Chen</title>
+<meta name="description" content="Chun-Teh Chen, Assistant Research Engineer in Materials Science and Engineering at UC Berkeley. Computational mechanics and scientific machine learning.">
+<script>(function(){var t;try{t=localStorage.getItem('theme')}catch(x){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head><body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html"><b>Chun-Teh</b> Chen</a>
+<button id="menu" aria-label="Toggle navigation">&#9776;</button>
+<nav id="nav"><a href="index.html">about</a><a href="publications.html">publications</a><a href="research.html">research</a><a href="teaching.html">teaching</a><a href="code.html" class="active">code</a><button id="theme" aria-label="Toggle light or dark theme" title="Toggle light/dark">&#9680;</button></nav>
+</div></header>
+<main><div class="wrap">
+<h1 class="page">Code</h1>
+<p class="lead">Code and data from my papers.</p>
+<h2>Diffusion-Nano-TO</h2>
+<p>Code for the atom-by-atom inverse design of metallic nanostructures, as presented in <a href="https://doi.org/10.1039/D6MH00986G" target="_blank" rel="noopener">Materials Horizons 2026</a>. It lets you run nano-topology optimization on an atomistic model, train conditional diffusion models on the optimized designs, and generate new nanostructures for a specified stiffness and mass ratio. The repository consists of three components:</p>
+<ul class="plain"><li><b>Nano-TO</b>: Atomistic topology optimization driven by LAMMPS input scripts. It uses the embedded-atom potential for aluminum described in the paper and is configured for three examples: a finite beam, a periodic beam, and a nanopillar.</li><li><b>c-DDPM</b>: Conditional denoising diffusion models implemented in PyTorch, with scripts for training and sampling.</li><li><b>GRF-Generator</b>: MATLAB scripts that generate random baseline structures for comparison and convert designs into LAMMPS data files.</li></ul>
+<table class="cv"><tr><td>Code</td><td><a href="https://github.com/chunteh/Diffusion-Nano-TO" target="_blank" rel="noopener">GitHub repository</a><div class="d">Requires LAMMPS with the MANYBODY package, Python 3.8 or later with PyTorch, and MATLAB for the baseline generator. MIT License.</div></td></tr><tr><td>Code and data</td><td><a href="https://osf.io/6fnjg/" target="_blank" rel="noopener">OSF project</a><div class="d">The complete package (approximately 5 GB), including files too large to host on GitHub: neighbor and distance lists for the three Nano-TO examples and the diffusion-model training data.</div></td></tr></table>
+<h2>ElastNet</h2>
+<p>Code for physics-informed deep learning in elasticity, as presented in <a href="https://doi.org/10.1002/advs.202300439" target="_blank" rel="noopener">Advanced Science 2023</a>. ElastNet reconstructs the Young's modulus field of a body from its strain field, as described on the <a href="research.html">research page</a>. The included demonstration reproduces Supplementary Figure 3 of the paper and takes approximately 2.5 hours to run on an NVIDIA Tesla V100 GPU.</p>
+<table class="cv"><tr><td>Code and data</td><td><a href="https://osf.io/bqu4h/" target="_blank" rel="noopener">OSF project</a><div class="d">Includes the ElastNet script, which requires Python with TensorFlow, NumPy, and scikit-learn, as well as the models studied in the paper: 13 incompressible models (21 MB) and 146 compressible models with varying Poisson's ratios (246 MB). MIT License.</div></td></tr></table>
+<h2>Other Papers</h2>
+<p>My <a href="https://osf.io/user/p7buj" target="_blank" rel="noopener">OSF profile</a> lists all of my public projects. To request code for a paper not listed here, please <a href="mailto:chunteh@berkeley.edu">email me</a>.</p>
+</div></main>
+<footer><div class="wrap">&copy; 2026 Chun-Teh Chen. Last updated December 2026.</div></footer>
+<script>
+document.getElementById('theme').onclick=function(){var r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(x){}};
+document.getElementById('menu').onclick=function(){document.getElementById('nav').classList.toggle('open')};
+</script>
+</body></html>
