@@ -144,8 +144,9 @@ def markdown(text, inserts=None):
             out.append(markdown("\n".join(lines[k:])))
         else:
             joined = " ".join(l.strip() for l in lines)
-            if joined.startswith("Papers:"):
-                out.append(f'<p class="keys"><b>Papers:</b>{inline(joined[7:])}</p>')
+            m = re.match(r"(Papers?):", joined)
+            if m:
+                out.append(f'<p class="keys"><b>{m.group(1)}:</b>{inline(joined[m.end():])}</p>')
             else:
                 out.append(f"<p>{inline(joined)}</p>")
     return "\n".join(out)
@@ -240,7 +241,7 @@ for p in pubs:
 out.append("</ol>")
 scholar = f' See also <a href="{html.escape(site["scholar"])}"{EXT}>Google Scholar</a>.' if site.get("scholar") else ""
 page("publications.html", f'Publications | {site["name"]}',
-     f'<h1 class="page">Publications</h1>\n<p class="lead">Journal articles, preprints, patents, and theses in reverse chronological order.{scholar}</p>\n' + "".join(out))
+     f'<h1 class="page">Publications</h1>\n<p class="lead">Journal articles, preprints, patent applications, and theses in reverse chronological order.{scholar}</p>\n' + "".join(out))
 
 # ---------- the other pages ----------
 for fname, label, src in NAV:

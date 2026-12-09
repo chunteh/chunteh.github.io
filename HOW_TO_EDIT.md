@@ -60,7 +60,7 @@ The `.md` files use a few simple marks:
 | `**bold**` and `*italic*` | **bold** and *italic* |
 | `[words](https://address)` | A link |
 | `- item` | A bullet |
-| `Papers: [A](address), [B](address)` | Small grey line of paper links |
+| `Papers: [A](address), [B](address)` (or `Paper:` for one) | Small grey line of paper links |
 | `| 2016 | Main text | Smaller detail |` | A dated row, as in education and teaching |
 
 In `about.md`, the line `{{selected_publications}}` marks where the selected papers appear.
