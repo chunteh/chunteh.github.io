@@ -45,7 +45,7 @@
   link: Google Patents | https://patents.google.com/patent/US20240005151A1/en
 
 - title: Physics-informed deep-learning for elasticity: forward, inverse, and mixed problems
-  summary: Extends physics-informed deep learning from elastography to forward, inverse, and mixed problems in elasticity.
+  summary: Extends ElastNet to forward and mixed problems, compressible materials, and measurements of axial displacement alone.
   authors: C-T Chen, GX Gu
   venue: Advanced Science
   details: 10 (18), 2300439
@@ -82,6 +82,7 @@
   year: 2021
   badge: Small
   doi: 10.1002/smll.202102660
+  note: Back cover
 
 - title: Nano-topology optimization for materials design with atom-by-atom control
   summary: Introduces Nano-TO, a method that designs nanostructured materials by optimizing the placement of individual atoms.
@@ -96,7 +97,7 @@
   selected: yes
 
 - title: Generative deep neural networks for inverse materials design using backpropagation and active learning
-  summary: Introduces generative inverse design networks, a general approach that pairs a predictor with a designer trained by backpropagation and active learning.
+  summary: Introduces generative inverse design networks, which pair a trained predictor with a designer that optimizes designs by backpropagation, and use active learning to retrain the predictor on the best designs.
   authors: C-T Chen, GX Gu
   venue: Advanced Science
   details: 7 (5), 1902607
@@ -135,7 +136,7 @@
   pdf: 2019_ncomms.pdf
 
 - title: Remarkably distinct mechanical flexibility in three structurally similar semiconducting organic crystals studied by nanoindentation and molecular dynamics
-  authors: R Devarapalli, SB Kadambi, C-T Chen, GR Krishna, B Kammari, MJ Buehler, U Ramamurty, CM Reddy
+  authors: R Devarapalli, SB Kadambi, C-T Chen, GR Krishna, BR Kammari, MJ Buehler, U Ramamurty, CM Reddy
   venue: Chemistry of Materials
   details: 31 (4), 1391-1402
   year: 2019
@@ -194,6 +195,7 @@
   badge: Chem. Sci.
   doi: 10.1039/C6SC04692D
   pdf: 2017_cs.pdf
+  note: Top 5% most cited in the RSC General Chemistry portfolio
 
 - title: Eumelanin and polydopamine: self-assembly, structure, and properties
   authors: C-T Chen
@@ -211,7 +213,7 @@
   doi: 10.1021/ar500273y
 
 - title: Excitonic effects from geometric order and disorder explain broadband optical absorption in eumelanin
-  summary: Explains why eumelanin absorbs light across a broad spectrum, through excitonic interactions among ordered and disordered molecules.
+  summary: Explains eumelanin's broadband optical absorption through excitonic interactions in aggregates with both geometric order and disorder.
   authors: C-T Chen, C Chuang, J Cao, V Ball, D Ruch, MJ Buehler
   venue: Nature Communications
   details: 5 (1), 3859
@@ -229,7 +231,6 @@
   year: 2014
   badge: PCCP
   doi: 10.1039/C3CP55117B
-  pdf: 2014_pccp.pdf
 
 - title: Tuning heterogeneous poly(dopamine) structures and mechanics: in silico covalent cross-linking and thin film nanoindentation
   authors: S Lin, C-T Chen, I Bdikin, V Ball, J Grácio, MJ Buehler
@@ -238,7 +239,6 @@
   year: 2014
   badge: Soft Matter
   doi: 10.1039/C3SM51810H
-  pdf: 2014_softmatter.pdf
 
 - title: Self-assembly of tetramers of 5,6-dihydroxyindole explains the primary physical properties of eumelanin: experiment, simulation, and design
   authors: C-T Chen, V Ball, JJ de Almeida Gracio, MK Singh, V Toniazzo, D Ruch, MJ Buehler
